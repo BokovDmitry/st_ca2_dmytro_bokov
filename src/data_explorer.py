@@ -1,9 +1,12 @@
+import random
+
 import matplotlib.image as mpimg
 import matplotlib.pyplot as plt
 import numpy as np
 
 from src.config import num_bins, samples_per_bin
 from src.preprocessor import img_preprocess
+from src.augmentor import random_augment
 
 def bin_and_plot_data(data):
     hist, bins = np.histogram(data['steering'], num_bins)
@@ -43,6 +46,20 @@ def show_original_and_preprocessed_sample_image(image_paths):
     axes[0].set_title("Original Image")
     axes[1].imshow(preprocessed_image)
     axes[1].set_title("Preprocessed Image")
+    plt.show()
+
+def display_augmented_and_original(image_paths, steering_angles):
+    random_index = random.randint(0, len(image_paths)-1)
+    image = image_paths[random_index]
+    steering_angle = steering_angles[random_index]
+    original_image = mpimg.imread(image)
+    augmented_image, augmented_angle = random_augment(image, steering_angle)
+    fig, axs = plt.subplots(1, 2, figsize=(15, 10))
+    fig.tight_layout()
+    axs[0].imshow(original_image)
+    axs[0].set_title(f"Original Image {steering_angle:.2f}")
+    axs[1].imshow(augmented_image)
+    axs[1].set_title(f"Augmented Image {augmented_angle:.2f}")
     plt.show()
 
 def summarise_data(data):

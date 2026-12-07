@@ -16,6 +16,7 @@ def main():
     data_explorer.plot_validation_training_distribution(y_train, y_valid)
 
     data_explorer.show_original_and_preprocessed_sample_image(image_paths)
+    data_explorer.display_augmented_and_original(X_train, y_train)
     X_train, X_valid = preprocessor.apply_preprocessing(X_train, X_valid)
 
     model = nvidia_model()
