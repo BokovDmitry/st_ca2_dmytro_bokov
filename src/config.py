@@ -1,0 +1,4 @@
+from pathlib import Path
+
+datadir = Path(__file__).resolve().parents[1] / 'data'
+tracks = ['track1']
