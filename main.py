@@ -1,5 +1,5 @@
 import numpy as np
-from src import loader, data_explorer, balancer, splitter, preprocessor
+from src import loader, data_explorer, balancer, splitter, preprocessor, model_trainer
 from src.model import nvidia_model
 
 np.random.seed(0)
@@ -20,6 +20,8 @@ def main():
 
     model = nvidia_model()
     model.summary()
+
+    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v0_basic_nvidia')
 
 if __name__ == "__main__":
     main()

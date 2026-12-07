@@ -1,4 +1,5 @@
 /data/
+/plots/
 
 # Python
 __pycache__/
