@@ -1,5 +1,6 @@
 import numpy as np
 from src import loader, data_explorer, balancer, splitter, preprocessor
+from src.model import nvidia_model
 
 np.random.seed(0)
 
@@ -16,6 +17,9 @@ def main():
 
     data_explorer.show_original_and_preprocessed_sample_image(image_paths)
     X_train, X_valid = preprocessor.apply_preprocessing(X_train, X_valid)
+
+    model = nvidia_model()
+    model.summary()
 
 if __name__ == "__main__":
     main()
