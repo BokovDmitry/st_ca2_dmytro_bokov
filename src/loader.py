@@ -1,3 +1,4 @@
+import numpy as np
 import ntpath
 import os
 
@@ -24,3 +25,18 @@ def load_data():
 def path_leaf(path):
     head, tail = ntpath.split(path)
     return tail
+
+def load_steering_img(datadir, data):
+    image_path = []
+    steerings = []
+    for i in range(len(data)):
+        indexed_data = data.iloc[i]
+        img_dir = os.path.join(datadir, indexed_data['track'], 'IMG')
+        center = indexed_data['center']
+        steering = float(indexed_data['steering'])
+
+        image_path.append(os.path.join(img_dir, center.strip()))
+        steerings.append(steering)
+    image_paths = np.asarray(image_path)
+    steerings = np.asarray(steerings)
+    return image_paths, steerings
