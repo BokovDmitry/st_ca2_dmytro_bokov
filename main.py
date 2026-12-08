@@ -17,12 +17,11 @@ def main():
 
     data_explorer.show_original_and_preprocessed_sample_image(image_paths)
     data_explorer.display_augmented_and_original(X_train, y_train)
-    X_train, X_valid = preprocessor.apply_preprocessing(X_train, X_valid)
 
     model = nvidia_model()
     model.summary()
 
-    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v0_basic_nvidia')
+    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v1_augmented_nvidia')
 
 if __name__ == "__main__":
     main()
