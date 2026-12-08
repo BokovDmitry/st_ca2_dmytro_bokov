@@ -21,7 +21,7 @@ def main():
     model = nvidia_model()
     model.summary()
 
-    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v3_learning_rate_0.0001')
+    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v4_both_tracks_data')
 
 if __name__ == "__main__":
     main()
