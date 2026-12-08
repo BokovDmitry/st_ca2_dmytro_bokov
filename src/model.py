@@ -14,6 +14,6 @@ def nvidia_model():
     model.add(Dense(50, activation="elu"))
     model.add(Dense(10, activation="elu"))
     model.add(Dense(1))
-    optimizer = Adam(learning_rate = 0.001)
+    optimizer = Adam(learning_rate = 0.0001)
     model.compile(loss='mse', optimizer = optimizer)
     return model
