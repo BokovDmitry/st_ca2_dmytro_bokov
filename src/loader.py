@@ -4,7 +4,7 @@ import os
 
 import pandas as pd
 
-from src.config import datadir, tracks
+from src.config import correction, datadir, tracks
 
 
 def load_data():
@@ -32,11 +32,15 @@ def load_steering_img(datadir, data):
     for i in range(len(data)):
         indexed_data = data.iloc[i]
         img_dir = os.path.join(datadir, indexed_data['track'], 'IMG')
-        center = indexed_data['center']
+        center, left, right = indexed_data['center'], indexed_data['left'], indexed_data['right']
         steering = float(indexed_data['steering'])
 
         image_path.append(os.path.join(img_dir, center.strip()))
         steerings.append(steering)
+        image_path.append(os.path.join(img_dir, left.strip()))
+        steerings.append(steering + correction)
+        image_path.append(os.path.join(img_dir, right.strip()))
+        steerings.append(steering - correction)
     image_paths = np.asarray(image_path)
     steerings = np.asarray(steerings)
     return image_paths, steerings

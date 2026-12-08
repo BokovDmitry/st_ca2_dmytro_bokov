@@ -5,3 +5,5 @@ tracks = ['track1']
 
 num_bins = 25
 samples_per_bin = 500
+
+correction = 0.2

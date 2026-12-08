@@ -13,7 +13,7 @@ from src.preprocessor import img_preprocess_no_imread
 
 sio = socketio.Server()
 app = Flask(__name__)
-SPEED_LIMIT = 10
+SPEED_LIMIT = 40
 
 
 @sio.on('telemetry')

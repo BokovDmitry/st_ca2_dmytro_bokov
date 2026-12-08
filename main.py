@@ -21,7 +21,7 @@ def main():
     model = nvidia_model()
     model.summary()
 
-    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v1_augmented_nvidia')
+    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v2_three_cameras')
 
 if __name__ == "__main__":
     main()
