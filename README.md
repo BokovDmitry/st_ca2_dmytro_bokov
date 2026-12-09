@@ -1,0 +1,1 @@
+repo: https://github.com/BokovDmitry/st_ca2_dmytro_bokov
