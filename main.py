@@ -1,8 +1,8 @@
-import numpy as np
-from src import loader, data_explorer, balancer, splitter, preprocessor, model_trainer
+from tensorflow.keras.utils import set_random_seed
+from src import loader, data_explorer, balancer, splitter, model_trainer
 from src.model import nvidia_model
 
-np.random.seed(0)
+set_random_seed(0)
 
 def main():
     data = loader.load_data()
@@ -21,7 +21,7 @@ def main():
     model = nvidia_model()
     model.summary()
 
-    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v4_both_tracks_data')
+    model_trainer.train_and_test_model(model, X_train, y_train, X_valid, y_valid, 'v5_seed_full_epochs')
 
 if __name__ == "__main__":
     main()
