@@ -13,7 +13,9 @@ from src.preprocessor import img_preprocess_no_imread
 
 sio = socketio.Server()
 app = Flask(__name__)
-SPEED_LIMIT = 20
+SPEED_LIMIT = 40
+# How strongly steering lowers the speed limit, higher brakes harder in turns
+TURN_SLOWDOWN = 2
 
 
 @sio.on('telemetry')
@@ -27,8 +29,11 @@ def telemetry(sid, data):
     image = img_preprocess_no_imread(image)
     image = np.array([image])
     speed = float(data['speed'])
-    throttle = 1.0 - speed/SPEED_LIMIT
     steering_angle = float(model.predict(image, verbose=0)[0][0])
+    # Lower the speed limit in sharp turns, where the model under-steers. Cutting
+    # the throttle directly instead would leave too little power on inclines
+    turn_speed_limit = SPEED_LIMIT / (1 + TURN_SLOWDOWN * abs(steering_angle))
+    throttle = 1.0 - speed/turn_speed_limit
     send_control(steering_angle, throttle)
 
 
